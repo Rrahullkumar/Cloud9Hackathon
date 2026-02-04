@@ -19,7 +19,7 @@ const Sidebar = () => {
     { id: 'overview', icon: FiHome, label: 'Overview' },
     { id: 'performance', icon: FiActivity, label: 'Performance' },
     { id: 'players', icon: FiUsers, label: 'Players' },
-    { id: 'weaknesses', icon: FiAlertTriangle, label: 'Weaknesses' },
+
     { id: 'compare', icon: FiCrosshair, label: 'Compare' },
     { id: 'report', icon: FiFileText, label: 'Report' }
   ];

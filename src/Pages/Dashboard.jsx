@@ -19,8 +19,6 @@ const DashboardContent = () => {
         return <PerformanceDashboard />;
       case 'players':
         return <PlayersSection/>;
-      case 'weaknesses':
-        return <div className="text-gray-800 text-center p-12 bg-white rounded-lg">Weaknesses Section - Coming Soon</div>;
       case 'compare':
         return <CompareSection/>;
       case 'report':
