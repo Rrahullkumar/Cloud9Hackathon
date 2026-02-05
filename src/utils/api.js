@@ -11,7 +11,7 @@ export const statsAPI = axios.create({
   }
 });
 
-// Central Data API (for team search)
+// Central Data API (for team search, tournaments, series, etc.)
 export const centralAPI = axios.create({
   baseURL: import.meta.env.VITE_GRID_CENTRAL_API_URL,
   headers: {
@@ -47,3 +47,6 @@ export const queryStatsAPI = async (query, variables = {}) => {
     throw error;
   }
 };
+
+// Alias for Central API (used for tournaments, series, players, etc.)
+export const queryCentralAPI = queryGridAPI;

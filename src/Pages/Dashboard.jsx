@@ -7,6 +7,7 @@ import PerformanceDashboard from '../Components/DashBoardComponents/Performance/
 import { useDashboard } from '../context/DashboardContext';
 import PlayersSection from '../Components/DashBoardComponents/PlayersSection/PlayersSection';
 import CompareSection from '../Components/DashBoardComponents/CompareSection/CompareSection';
+import ReportSection from '../Components/DashBoardComponents/ReportSection/ReportSection';
 
 const DashboardContent = () => {
   const { sidebarOpen, selectedSection } = useDashboard();
@@ -22,7 +23,7 @@ const DashboardContent = () => {
       case 'compare':
         return <CompareSection/>;
       case 'report':
-        return <div className="text-gray-800 text-center p-12 bg-white rounded-lg">Report Section - Coming Soon</div>;
+        return <ReportSection/>;
       default:
         return <OverviewSection />;
     }
