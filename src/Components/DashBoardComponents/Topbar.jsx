@@ -13,6 +13,31 @@ const Topbar = () => {
 
     const { searchResults, isSearching, searchTeams } = useTeamSearch();
 
+    // 🔥 AUTO-LOAD TEAM FROM HOMEPAGE
+    useEffect(() => {
+        const stored = sessionStorage.getItem('preselectedTeam');
+        if (stored) {
+            try {
+                const team = JSON.parse(stored);
+                console.log('Auto-loading team from homepage:', team);
+                
+                // Set the team in dashboard context
+                setSelectedTeam({
+                    id: team.id,
+                    name: team.name,
+                    logoUrl: team.logoUrl,
+                    gameName: team.gameName || 'ESPORTS'
+                });
+                
+                // Clear from sessionStorage
+                sessionStorage.removeItem('preselectedTeam');
+            } catch (error) {
+                console.error('Error loading preselected team:', error);
+                sessionStorage.removeItem('preselectedTeam');
+            }
+        }
+    }, [setSelectedTeam]);
+
     // Search with debounce
     useEffect(() => {
         const debounceTimer = setTimeout(async () => {
@@ -25,7 +50,7 @@ const Topbar = () => {
         }, 300);
 
         return () => clearTimeout(debounceTimer);
-    }, [searchQuery]);
+    }, [searchQuery, searchTeams]);
 
     // Click outside to close
     useEffect(() => {
@@ -52,7 +77,6 @@ const Topbar = () => {
         setSearchOpen(false);
     };
 
-
     const handleKeyPress = (e) => {
         if (e.key === 'Enter' && searchResults.length > 0) {
             handleTeamSelect(searchResults[0]);
@@ -61,8 +85,9 @@ const Topbar = () => {
 
     return (
         <header
-            className={`fixed top-0 right-0 h-16 bg-white/80 backdrop-blur-xl border-b border-gray-200/50 z-40 transition-all duration-300 ${sidebarOpen ? 'left-64' : 'left-20'
-                }`}
+            className={`fixed top-0 right-0 h-16 bg-white/80 backdrop-blur-xl border-b border-gray-200/50 z-40 transition-all duration-300 ${
+                sidebarOpen ? 'left-64' : 'left-20'
+            }`}
         >
             <div className="flex items-center justify-between h-full px-4">
 
@@ -89,7 +114,7 @@ const Topbar = () => {
                                     className="w-7 h-7 rounded-full object-cover"
                                 />
                             ) : (
-                                <div className="w-7 h-7 rounded-full bg-linear-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
                                     <span className="text-white font-semibold text-xs">
                                         {selectedTeam.name.charAt(0)}
                                     </span>
@@ -97,15 +122,17 @@ const Topbar = () => {
                             )}
                             <div>
                                 <h1 className="text-gray-900 font-medium text-sm">{selectedTeam.name}</h1>
+                                <p className="text-gray-500 text-[10px]">{selectedTeam.gameName}</p>
                             </div>
                         </>
                     ) : (
                         <>
-                            <div className="w-7 h-7 rounded-full bg-linear-to-br from-orange-500 to-red-500 flex items-center justify-center">
-                                <span className="text-white font-semibold text-xs">C9</span>
+                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center">
+                                <FiSearch className="w-3 h-3 text-white" />
                             </div>
                             <div>
-                                <h1 className="text-gray-900 font-medium text-sm">Cloud9</h1>
+                                <h1 className="text-gray-600 font-medium text-sm">Select a team</h1>
+                                <p className="text-gray-400 text-[10px]">Search to get started</p>
                             </div>
                         </>
                     )}
@@ -122,7 +149,7 @@ const Topbar = () => {
                                     <FiSearch className="w-4 h-4 text-gray-400" />
                                     <input
                                         type="text"
-                                        placeholder="Search..."
+                                        placeholder="Search teams..."
                                         value={searchQuery}
                                         onChange={(e) => setSearchQuery(e.target.value)}
                                         onKeyPress={handleKeyPress}
@@ -156,7 +183,7 @@ const Topbar = () => {
                                                         className="w-8 h-8 rounded-full object-cover"
                                                     />
                                                 ) : (
-                                                    <div className="w-8 h-8 rounded-full bg-linear-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
                                                         <span className="text-white font-semibold text-xs">
                                                             {team.name.charAt(0)}
                                                         </span>
@@ -189,7 +216,7 @@ const Topbar = () => {
 
                     {/* Profile */}
                     <button className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors">
-                        <div className="w-6 h-6 rounded-full bg-linear-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
                             <span className="text-white text-[10px] font-semibold">U</span>
                         </div>
                     </button>

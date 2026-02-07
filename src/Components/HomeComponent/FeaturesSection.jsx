@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTeamSearch } from '../../hooks/useTeamSearch';
@@ -6,6 +7,7 @@ import { useTeamSearch } from '../../hooks/useTeamSearch';
 gsap.registerPlugin(ScrollTrigger);
 
 const FeaturesSection = () => {
+    const navigate = useNavigate();
     const sectionRef = useRef(null);
     const cardsGridRef = useRef(null);
     const rightPanelRef = useRef(null);
@@ -124,9 +126,16 @@ const FeaturesSection = () => {
 
     const handleTeamSelect = (team) => {
         console.log('Selected team:', team);
-        // TODO: Navigate to dashboard with team.id
-        // import { useNavigate } from 'react-router-dom';
-        // navigate(`/dashboard/${team.id}`);
+        
+        // Navigate to dashboard with team data in state
+        navigate('/dashboard', { 
+            state: { 
+                selectedTeam: team,
+                autoLoad: true,
+                fromHomepage: true
+            } 
+        });
+        
         setShowResults(false);
         setSearchQuery('');
     };
@@ -228,7 +237,7 @@ const FeaturesSection = () => {
                                                     className="w-10 h-10 rounded-full object-cover"
                                                 />
                                             ) : (
-                                                <div className="w-10 h-10 rounded-full bg-linear-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
                                                     <span className="text-white font-bold text-lg">
                                                         {team.name.charAt(0)}
                                                     </span>
@@ -270,13 +279,13 @@ const FeaturesSection = () => {
                                 key={index}
                                 className="group cursor-pointer"
                             >
-                                <div className={`w-full aspect-3/4 bg-linear-to-br ${feature.gradient} rounded-2xl overflow-hidden mb-6 relative border border-white/10 backdrop-blur-sm transition-all duration-700 group-hover:scale-[1.02] group-hover:border-orange-500/50`}>
+                                <div className={`w-full aspect-3/4 bg-gradient-to-br ${feature.gradient} rounded-2xl overflow-hidden mb-6 relative border border-white/10 backdrop-blur-sm transition-all duration-700 group-hover:scale-[1.02] group-hover:border-orange-500/50`}>
                                     <img 
                                         src={feature.image}
                                         alt={feature.title}
                                         className="w-full h-full object-cover mix-blend-overlay opacity-60 group-hover:opacity-80 transition-opacity duration-500"
                                     />
-                                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                                     <div className="absolute top-6 left-6">
                                         <span className="px-4 py-2 bg-black/60 backdrop-blur-md rounded-full text-xs font-mono uppercase tracking-wider text-white border border-white/30">
                                             {feature.category}
